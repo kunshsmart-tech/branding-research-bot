@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        AI Branding Report
+    </title>
+
+    <style>
+
+        body {
+
+            font-family: Arial;
+            margin: 40px;
+            background: #f4f6f9;
+            color: #222;
+
+        }
+
+        .page {
+
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.08);
+
+        }
+
+        h1, h2 {
+
+            color: #1f4fa3;
+
+        }
+
+        table {
+
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+
+        }
+
+        table th {
+
+            background: #1f4fa3;
+            color: white;
+            padding: 12px;
+
+        }
+
+        table td {
+
+            padding: 12px;
+            border: 1px solid #ddd;
+
+        }
+
+        .card {
+
+            background: #f8fbff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+
+        }
+
+        .grid {
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+
+        }
+
+        .highlight {
+
+            font-size: 22px;
+            font-weight: bold;
+            color: #1f4fa3;
+
+        }
+
+        ul li {
+
+            margin-bottom: 10px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <h1>
+            AI Branding Intelligence Report
+        </h1>
+
+        <p>
+            <b>City:</b> {{ report.city }}
+        </p>
+
+        <p>
+            <b>Business Type:</b> {{ report.search_type }}
+        </p>
+
+        <p>
+            <b>Company:</b> {{ report.company.name }}
+        </p>
+
+    </div>
+
+    <div class="page">
+
+        <h2>
+            Google Search Ranking Snapshot
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>Company</th>
+                <th>Google Rank</th>
+                <th>Rating</th>
+                <th>Reviews</th>
+
+            </tr>
+
+            {% for company in report.all_companies %}
+
+            <tr>
+
+                <td>{{ company.name }}</td>
+                <td>#{{ company.rank }}</td>
+                <td>{{ company.rating }}</td>
+                <td>{{ company.reviews }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <div class="page">
+
+        <h2>
+            Branding KPI Dashboard
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>SEO Score</h3>
+
+                <div class="highlight">
+
+                    {{ report.company.score }}%
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Share Of Voice</h3>
+
+                <div class="highlight">
+
+                    {{ report.company.sov }}%
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>PR Mentions</h3>
+
+                <div class="highlight">
+
+                    {{ report.company.pr_mentions }}
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Google Reviews</h3>
+
+                <div class="highlight">
+
+                    {{ report.company.reviews }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="page">
+
+        <h2>
+            AI/NLP Review Analysis
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>
+                    Positive Themes
+                </h3>
+
+                {% for theme in report.review_analysis.positive %}
+
+                <p>
+
+                    <b>{{ theme[0] }}</b>
+                    :
+                    {{ theme[1] }}
+
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    Negative Themes
+                </h3>
+
+                {% for theme in report.review_analysis.negative %}
+
+                <p>
+
+                    <b>{{ theme[0] }}</b>
+                    :
+                    {{ theme[1] }}
+
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                AI Summary
+            </h3>
+
+            <p>
+
+                Customers appreciate the company’s
+                trustworthiness,
+                staff behavior,
+                and cleanliness.
+
+                However,
+                waiting time,
+                pricing concerns,
+                and online support responsiveness
+                are negatively impacting customer perception.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="page">
+
+        <h2>
+            Competitor Advertising Analysis
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>Advertising Platform</th>
+                <th>Competitor Activity</th>
+
+            </tr>
+
+            {% for ad in report.advertising_analysis %}
+
+            <tr>
+
+                <td>{{ ad.platform }}</td>
+                <td>{{ ad.strength }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <div class="card">
+
+            <h3>
+                Advertising Insights
+            </h3>
+
+            <p>
+
+                Top competitors are actively investing
+                in Google Ads,
+                social media promotions,
+                PR campaigns,
+                and influencer marketing.
+
+                Increasing branding visibility
+                can improve customer trust
+                and local Google ranking.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="page">
+
+        <h2>
+            Recommended Growth Strategy
+        </h2>
+
+        <ul>
+
+            {% for item in report.recommendations %}
+
+            <li>
+
+                {{ item }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        AI Branding Intelligence Bot
+    </title>
+
+    <style>
+
+        body {
+
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+
+        }
+
+        .container {
+
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
+
+        }
+
+        h1 {
+
+            text-align: center;
+            color: #222;
+
+        }
+
+        p {
+
+            text-align: center;
+            color: #666;
+
+        }
+
+        input {
+
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+
+        }
+
+        button {
+
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            background: #1f6feb;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+
+        }
+
+        button:hover {
+
+            background: #1557c0;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            AI Branding Intelligence Bot
+        </h1>
+
+        <p>
+            Generate competitor branding and advertising intelligence reports
+        </p>
+
+        <form method="POST" action="/generate">
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter City"
+                required
+            >
+
+            <input
+                type="text"
+                name="search_type"
+                placeholder="Enter Business Type (Hospitals, Schools, Malls...)"
+                required
+            >
+
+            <input
+                type="number"
+                name="company_count"
+                placeholder="Number of Companies"
+                value="5"
+                required
+            >
+
+            <button type="submit">
+
+                Generate AI Reports
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

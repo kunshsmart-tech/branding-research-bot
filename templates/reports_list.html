@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generated Reports</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <h1>Generated Company Reports</h1>
+</div>
+
+<div class="reports-grid">
+
+    {% for report in reports %}
+
+    <div class="company-card">
+
+        <h2>{{ report.company.name }}</h2>
+
+        <p>
+            Rank #{{ report.company.rank }}
+        </p>
+
+        <p>
+            Score: {{ report.company.score }}/100
+        </p>
+
+        <p>
+            Share of Voice: {{ report.company.sov }}%
+        </p>
+
+        <a href="/report/{{ loop.index0 }}">
+            Open Full Report
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

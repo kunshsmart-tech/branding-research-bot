@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Branding Research Bot</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>AI Branding Research Bot</h1>
+        <p>
+            Generate local company-wise branding, public feedback, PR visibility,
+            and search ranking reports.
+        </p>
+
+        <form action="/generate" method="post">
+            <label>City / Area</label>
+            <input type="text" name="city" placeholder="Example: Pune, Nagpur, Mumbai" required>
+
+            <label>What do you want to search?</label>
+            <input type="text" name="search_type" placeholder="Example: hospitals, schools, malls, dental clinics" required>
+
+            <label>Number of Target Companies</label>
+            <input type="number" name="target_count" value="5" min="1" max="10" required>
+
+            <button type="submit">Generate Reports</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
